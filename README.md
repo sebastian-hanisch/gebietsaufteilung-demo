@@ -55,7 +55,7 @@ Alle Zahlen stehen in `tests/test_claims.py`; Zähler über feste Netze (je Netz
 - **Gleich schwere Standorte, gleich lange Leitungen.** Echte Gebiete (Vertriebsbezirke, Liefergebiete) haben Lasten, Zeiten und Kapazitäten; die Grenze hängt dort an einer Summe von Bedarfen.
 - **Zusammenhang im Netz heißt Leitungen.** Fahrzeit, Kompaktheit der Form und Verwaltungsgrenzen sind nicht modelliert.
 - **k nur 2, 4, 8.** Die rekursive Bisektion halbiert immer.
-- **Wenige feste Netze.** Je Netztyp vier Netze (bei der Aufzählung sechs mit 16 Standorten): Die Zähler sind Zähler, keine Tests; einzelne Zellen (z. B. „1 von 4“) tragen keinen Befund allein.
+- **Wenige feste Netze.** Je Netztyp vier Netze (bei der Aufzählung sechs mit 16 Standorten): Die Zähler sind Zähler, keine Tests; einzelne Zellen (z. B. „1 von 4“) belegen keinen Befund allein.
 - **Das Bezirkswachstum hängt an den Keimen.** Die Keime (zufälliger erster, dann am weitesten entfernt) bestimmen die Gebiete stark; andere Keime würden anders ausfallen.
 
 ## Tests
