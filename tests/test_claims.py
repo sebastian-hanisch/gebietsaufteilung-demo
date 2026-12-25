@@ -6,6 +6,7 @@ mit anderen Verfahren (mehrstufige Halbierung); maßgeblich sind diese hier."""
 
 import geb_constants as C
 import geb_evaluation as ev
+import geb_scenario as S
 
 from conftest import cached
 
@@ -74,9 +75,28 @@ def test_the_district_growth_reaches_the_limit_everywhere_at_k_equals_four_and_w
     assert [r["sum_bal_both"] for r in eight] == [28, 132, 266, 834, 768, 183] and [r["sum_grow_both"] for r in eight] == [18, 249, 336, 888, 845, 208]
     assert sum(r["sum_bal_both"] for r in rows) == 4035 and sum(r["sum_grow_both"] for r in rows) == 4743
     ratios = [[g / b for b, g in zip((r["sum_bal_both"] for r in part), (r["sum_grow_both"] for r in part))] for part in (four, eight)]            # Schnitt des Wachstums gegen den der Reparatur, je Netztyp
-    assert all(1.8 < x[1] < 2.0 for x in ratios) and all(1.2 < x[2] < 1.5 for x in ratios) and all(1.05 < x[i] < 1.18 for x in ratios for i in (3, 4, 5))
+    assert all(1.8 < x[1] < 2.0 for x in ratios) and [round(x[2], 2) for x in ratios] == [1.42, 1.26] and all(1.05 < x[i] < 1.18 for x in ratios for i in (3, 4, 5))
     assert [r["sum_cut_grow"] for r in four] == [42, 286, 352, 782, 657, 330] and [r["sum_cut_grow"] for r in eight] == [108, 498, 403, 906, 879, 823]
     assert [round(r["sum_ratio_grow"] / 4, 2) for r in four[:1] + four[5:]] == [1.24, 1.31] and [round(r["sum_ratio_grow"] / 4, 2) for r in eight[:1] + eight[5:]] == [1.16, 1.42]
+
+
+def test_the_grid_is_one_network_for_every_seed():
+    for n, seeds in ((C.EX_N, C.SWEEP_SEEDS), (C.EX_EXACT_N, C.EX_EXACT_SEEDS)):
+        assert len({S.make_instance("grid", n, C.DEFAULT_DEG, 1, s).pairs for s in seeds}) == 1
+        assert len({S.make_instance("geometric", n, C.DEFAULT_DEG, 1, s).pairs for s in seeds}) == len(seeds)
+
+
+def test_the_moving_of_islands_lowers_the_cut_strongly_on_map_and_clustered_networks():
+    rows = cached("repair_rows")
+    for part, verbund in ((_k(rows, 4), 44), (_k(rows, 8), 13)):
+        drop = [1 - r["sum_cut_rep"] / r["sum_cut_rb"] for r in part]
+        assert drop[0] > 0.45 and all(0 < d < 0.10 for d in drop[1:5]) and round(100 * drop[5]) == verbund
+    assert sum(r["nets"] - r["ok_rep"] for r in rows) == 29
+
+
+def test_where_the_repair_misses_the_limit_the_district_growth_often_reaches_it():
+    rows = cached("grow_rows")
+    assert sum(r["nets"] - r["ok_bal"] for r in rows) == 9 and sum(r["ok_growbal"] - r["n_both"] for r in rows) == 7
 
 
 def _a(name, **over):

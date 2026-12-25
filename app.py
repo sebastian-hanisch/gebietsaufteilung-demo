@@ -186,7 +186,7 @@ with tab_cmp:
     with c2:
         st.markdown("**Größtes Gebiet im Verhältnis zum Ideal**")
         st.plotly_chart(build_ratios(a, keys, long_names), width="stretch", key=f"ratios_{signature}")
-    st.caption("Der Schnitt allein täuscht: Das Umhängen senkt ihn meist stark, aber auf Kosten der Ausgewogenheit (rechts; gestrichelt die Grenze).")
+    st.caption("Der Schnitt allein täuscht: Das Umhängen senkt ihn (in den Experimenten auf Kartennetzen stark, beim Verbundnetz um 44 % bei vier und um 13 % bei acht Gebieten, bei Gittern, Ringen, skalenfreien und Zufallsnetzen um weniger als 10 %), das größte Gebiet kann dabei über die Grenze wachsen (rechts; gestrichelt die Grenze).")
     rows = [{"Schritt": ev.STAGE_LONG[key], "Schnitt": _i(Q[key].cut), "Größtes Gebiet": _i(max(Q[key].sizes)), "× Ideal": _dec(Q[key].ratio, 2), "Zerfallene Gebiete": _i(Q[key].split_parts),
              "Standorte in Inseln": _i(Q[key].island_nodes), "Grenze erreicht": "ja" if Q[key].balanced else "nein", "Zusammenhängend": "ja" if Q[key].connected else "nein"} for key in keys]
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
@@ -196,7 +196,7 @@ st.markdown("---")
 # --- Experimente ---------------------------------------------------------------------------------------------------------------------------
 
 st.markdown("## 🔬 Experimente über feste Netze")
-st.caption(f"Je Netztyp {len(C.SWEEP_SEEDS)} feste Netze mit {C.EX_N} Standorten, Abweichung {C.DEFAULT_DELTA} %, k = {', '.join(str(x) for x in C.EX_KS)}; nie ein einzelner Zufalls-Seed als Befund.")
+st.caption(f"Je Netztyp {len(C.SWEEP_SEEDS)} feste Netze mit {C.EX_N} Standorten, Abweichung {C.DEFAULT_DELTA} %, k = {', '.join(str(x) for x in C.EX_KS)}. Ausnahme Gitter: Sein Netz hängt nicht am Zufalls-Seed, die Gitter eines Experiments sind dasselbe Netz; verschieden sind beim Teilen nur die Anordnungen und die Keime.")
 
 st.subheader("🔬 Experiment 1: Stimmen Größen, Schnitte und Zusammenhang überein?")
 with st.spinner("Rechne die Experimente..."):
@@ -236,11 +236,11 @@ st.markdown(
     """
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
-| **Einfache Heuristiken** | Teilen in ausgewogene, zusammenhängende Gebiete ist NP-schwer; Umhängen, Ausgleichen und Bezirkswachstum sind einfache Regeln ohne Gütegarantie. Ein besseres Verfahren (etwa mit Flüssen oder mit Zusammenhangsprüfung in jedem FM-Zug) erreicht Grenze und Zusammenhang vermutlich öfter; das ist nicht gemessen. | - |
+| **Einfache Heuristiken** | Schon die Frage, ob sich ein Netz in gleich große, zusammenhängende Gebiete teilen lässt, ist NP-schwer; Umhängen, Ausgleichen und Bezirkswachstum sind einfache Regeln ohne Gütegarantie. Ein besseres Verfahren (etwa mit Flüssen oder mit Zusammenhangsprüfung in jedem FM-Zug) erreicht Grenze und Zusammenhang vermutlich öfter; das ist nicht gemessen. | - |
 | **Gleich schwere Standorte** | Alle Standorte zählen eins; echte Gebiete (Vertriebsbezirke, Liefergebiete) haben Lasten, Zeiten und Kapazitäten, und ihre Grenze hängt an einer Summe von Bedarfen. | kapazitierte-standortplanung-demo |
 | **Zusammenhang im Netz** | Zusammenhängend heißt hier: über Leitungen des Netzes verbunden. Fahrzeit, Kompaktheit der Form und Grenzen von Verwaltungsgebieten sind nicht modelliert. | - |
 | **k ist eine Zweierpotenz** | Die rekursive Bisektion halbiert immer; andere k brauchen ungleiche Teilungen. | multiway-cut-demo |
-| **Wenige feste Netze** | Je Netztyp vier Netze mit 256 Standorten: Die Zähler sind Zähler, keine Tests. | - |
+| **Wenige feste Netze** | Je Netztyp vier Netze mit 256 Standorten (beim Gitter viermal dasselbe): Die Zähler sind Zähler, keine Tests. | - |
 """
 )
 
@@ -253,7 +253,7 @@ with st.expander("📐 Mathematische Formulierung"):
 
 $$|V_i| \;\le\; \Bigl\lceil (1 + \delta)\,\frac{n}{k} \Bigr\rceil, \qquad G[V_i] \text{ zusammenhängend} \quad (i = 1, \dots, k),$$
 
-und kleinstem **Schnitt** $\bigl|\{\{u, v\} \in E : u \in V_i,\; v \in V_j,\; i \ne j\}\bigr|$. Ohne die Zusammenhangsbedingung ist das die Graphpartitionierung (NP-schwer); mit ihr bleibt es NP-schwer (Dyer, Frieze 1985).
+und kleinstem **Schnitt** $\bigl|\{\{u, v\} \in E : u \in V_i,\; v \in V_j,\; i \ne j\}\bigr|$. Ohne die Zusammenhangsbedingung ist das die Graphpartitionierung (NP-schwer). Mit ihr ist schon die Frage schwer, ob es überhaupt eine Zerlegung in k gleich große, zusammenhängende Gebiete gibt: NP-schwer für jedes feste $k \ge 2$ (Dyer, Frieze 1985).
 
 **Insel.** Hat $G[V_i]$ die Zusammenhangskomponenten $K_1, K_2, \dots$ mit $|K_1| \ge |K_2| \ge \dots$, so heißen die Standorte in $K_2, K_3, \dots$ Inseln von $V_i$.
 
@@ -263,7 +263,7 @@ und kleinstem **Schnitt** $\bigl|\{\{u, v\} \in E : u \in V_i,\; v \in V_j,\; i 
 
 **Bezirkswachstum.** Keime $s_1, \dots, s_k$; solange es freie Standorte gibt, nimmt das kleinste Gebiet $V_i$ (bei Gleichstand das mit der kleineren Nummer) den freien Nachbarn $u$ mit größtem $|E(u, V_i)|$ (bei Gleichstand den kleineren). Weil $V_i$ nur um einen Nachbarn wächst, bleibt es zusammenhängend.
 
-**Literatur.** M. E. Dyer, A. M. Frieze: *On the complexity of partitioning graphs into connected subgraphs*, Discrete Applied Mathematics 10 (2), 1985, S. 139–153. C. M. Fiduccia, R. M. Mattheyses: *A linear-time heuristic for improving network partitions*, 19th Design Automation Conference, 1982, S. 175–181.
+**Literatur.** M. E. Dyer, A. M. Frieze: *On the complexity of partitioning graphs into connected subgraphs*, Discrete Applied Mathematics 10 (2), 1985, S. 139–153 (Aussage hier wiedergegeben nach F. K. Miyazawa u. a., arXiv:1911.05723, und arXiv:2607.07600). C. M. Fiduccia, R. M. Mattheyses: *A linear-time heuristic for improving network partitions*, 19th Design Automation Conference, 1982, S. 175–181.
 Die Demo rechnet FM in der einfachsten Form (ohne Gewinn-Fächer) und erhebt nicht den Anspruch, Systeme zur Gebietsplanung zu ersetzen.
         """
     )
