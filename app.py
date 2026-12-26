@@ -90,6 +90,17 @@ Das ist das achte (optionale) Stück der Reihe **Schnitte und Zusammenhang**; da
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/gebiete-gerecht-teilen-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Wer ein Netz aus Standorten in Gebiete teilt, will ähnlich große Gebiete, wenige zerschnittene Leitungen und Gebiete, die jeweils in einem Stück liegen. Um die ersten beiden Wünsche kümmert sich eine Teilung, die das Netz immer wieder halbiert. Auf den dritten achtet sie nicht: Ein Gebiet kann aus mehreren Stücken bestehen, die nur über fremde Gebiete verbunden sind. Die Demo prüft das und repariert: Abgetrennte Stücke kommen an ein Nachbargebiet, danach wechseln einzelne Standorte, damit kein Gebiet zu groß bleibt. Das gelingt nicht immer. Zum Vergleich lässt die Demo Gebiete von Startpunkten aus wachsen, sodass sie von Anfang an zusammenhängen. Die Netze sind künstlich erzeugt, und jeder Standort zählt gleich viel.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/gebiete-gerecht-teilen-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So arbeiten die Schritte", expanded=True):
     st.markdown(
         """
@@ -247,6 +258,27 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/gebiete-gerecht-teilen-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind ein zusammenhängendes Netz $G$ mit $n$ Standorten, eine Zahl $k$ von Gebieten und eine Abweichung $\delta$. Gesucht sind $k$ nichtleere Gebiete $V_i$, die höchstens so groß wie die Grenze $\lceil (1+\delta)\,n/k \rceil$ sind, jeweils zusammenhängen und möglichst wenige Leitungen zerschneiden.
+
+| Symbol | Bedeutung |
+|---|---|
+| $G=(V,E)$ | Netz aus Standorten $V$ und Leitungen $E$ |
+| $n$, $k$ | Zahl der Standorte, Zahl der Gebiete |
+| $\delta$ | erlaubte Abweichung vom Ideal als Anteil (der Regler zeigt Prozent) |
+| $V_i$ | Standorte des Gebiets $i$ |
+| $G[V_i]$ | Teilnetz aus den Standorten eines Gebiets und den Leitungen zwischen ihnen |
+| $K_1, K_2, \dots$ | Zusammenhangskomponenten eines Gebiets, die größte zuerst |
+| $E(K, V_j)$ | Leitungen zwischen einer Insel $K$ und dem Gebiet $V_j$ |
+| $g_j(v)$ | Gewinn, wenn der Standort $v$ in das Gebiet $V_j$ wechselt |
+| $s_1, \dots, s_k$ | Keime des Bezirkswachstums |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/gebiete-gerecht-teilen-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben** ein ungerichteter, zusammenhängender Graph $G = (V, E)$ mit $n$ Standorten, eine Zahl $k$ von Gebieten und eine Abweichung $\delta \ge 0$. Gesucht ist eine Zerlegung $V = V_1 \cup \dots \cup V_k$ in paarweise disjunkte, nichtleere Gebiete mit
